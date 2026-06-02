@@ -1,7 +1,7 @@
-import pandas as pd
-import pyreadstat
+import pandas as pd 
+import pyreadstat 
 
-demo, _ = pyreadstat.read_xport("/Users/senyang/Desktop/DEMO_J.XPT")
+demo, _ = pyreadstat.read_xport("/Users/senyang/Desktop/DEMO_J.XPT") 
 chol, _ = pyreadstat.read_xport("/Users/senyang/Desktop/TCHOL_J.XPT")
 glucose, _ = pyreadstat.read_xport("/Users/senyang/Desktop/GLU_J.XPT")
 biopro, _ = pyreadstat.read_xport("/Users/senyang/Desktop/BIOPRO_J.XPT")
@@ -38,15 +38,15 @@ print(importances.sort_values(ascending=False))
 import matplotlib.pyplot as plt
 
 
+df_test = X_test.copy()
+df_test["biological_age"] = model.predict(X_test)
+df_test["actual_age"] = y_test.values
+df_test["age_gap"] = df_test["biological_age"] - df_test["actual_age"]
 
-df_clean = df_clean.copy()
-df_clean["biological_age"] = model.predict(X)
-df_clean["age_gap"] = df_clean["biological_age"] - df_clean["RIDAGEYR"]
-
-print(df_clean[["RIDAGEYR", "biological_age", "age_gap"]].head(10))
-print(f"\nAverage age gap: {df_clean['age_gap'].mean():.2f}")
-print(f"People aging faster than average: {(df_clean['age_gap'] > 0).sum()}")
-print(f"People aging slower than average: {(df_clean['age_gap'] < 0).sum()}")
+print(df_test[["actual_age", "biological_age", "age_gap"]].head(10))
+print(f"\nAverage age gap: {df_test['age_gap'].mean():.2f}")
+print(f"People aging faster than average: {(df_test['age_gap'] > 0).sum()}")
+print(f"People aging slower than average: {(df_test['age_gap'] < 0).sum()}")
 
 plt.scatter(df_clean["LBXGLU"], df_clean["RIDAGEYR"], alpha=0.3)
 plt.xlabel("Fasting Glucose (mg/dL)")
